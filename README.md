@@ -35,7 +35,7 @@ Continúa la Práctica 3 (login contra MySQL) y añade:
    usuario `catalogo_app` del script, así que no hay que tocar nada. Para usar otro servidor o
    usuario, copia `appsettings.local.ejemplo.json` como `appsettings.local.json` (Git lo ignora)
    y pon ahí tus datos.
-3. **Ejecutar.** Abre `Practica1_PortalVideojuegos.slnx` y pulsa F5, o desde la consola:
+3. **Ejecutar.** Abre `Practica1_PortalVideojuegos.sln` y pulsa F5, o desde la consola:
    ```powershell
    dotnet run --project Practica1_PortalVideojuegos
    ```
@@ -66,7 +66,7 @@ y el ruido de fondo sin palabras se descarta.
 ## Estructura
 
 ```
-Practica1_PortalVideojuegos.slnx
+Practica1_PortalVideojuegos.sln
 ├── Practica1_PortalVideojuegos/     Aplicación WPF (proyecto de inicio)
 │   ├── F_Login.xaml                 Login y alta de usuarios (Práctica 3, misma lógica)
 │   ├── MainWindow.xaml              Home: tarjetas, búsqueda, carrito y barra de estado

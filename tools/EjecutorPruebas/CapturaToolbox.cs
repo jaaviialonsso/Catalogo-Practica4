@@ -17,7 +17,7 @@ internal static class CapturaToolbox
     public static void Ejecutar(string raiz, string destino, string carpetaPasos)
     {
         string devenv = BuscarDevenv() ?? throw new InvalidOperationException("No se encuentra Visual Studio (devenv.exe).");
-        string solucion = Path.Combine(raiz, "Practica1_PortalVideojuegos.slnx");
+        string solucion = Path.Combine(raiz, "Practica1_PortalVideojuegos.sln");
         string xaml = Path.Combine(raiz, "Practica1_PortalVideojuegos", "MainWindow.xaml");
         Directory.CreateDirectory(carpetaPasos);
 

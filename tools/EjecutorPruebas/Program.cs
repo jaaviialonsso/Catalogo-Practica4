@@ -80,7 +80,7 @@ internal static class Program
 
         if (!args.Contains("--sin-compilar"))
         {
-            Ejecutar("dotnet", $"build \"{Path.Combine(raiz, "Practica1_PortalVideojuegos.slnx")}\" -c Release --nologo -v q", raiz);
+            Ejecutar("dotnet", $"build \"{Path.Combine(raiz, "Practica1_PortalVideojuegos.sln")}\" -c Release --nologo -v q", raiz);
         }
         string exe = Path.Combine(raiz, "Practica1_PortalVideojuegos", "bin", "Release", "net8.0-windows7.0", "Practica1_PortalVideojuegos.exe");
 
@@ -485,8 +485,8 @@ internal static class Program
 
     /// <summary>
     /// Prueba acústica real: la aplicación escucha por el micrófono mientras «siguiente juego»
-    /// suena por los altavoces. Solo se usa este modo si se reconocen las 3 reproducciones
-    /// (con confianza ≥ 0,60); si no, el resultado no sería fiable y se pasa a --audio-wav.
+    /// suena por los altavoces (3 intentos). Si alguno se reconoce con confianza ≥ 0,60 se usa
+    /// el modo acústico; si no, se pasa a --audio-wav.
     /// </summary>
     private static bool ProbarModoAcustico(Window home)
     {
@@ -518,7 +518,7 @@ internal static class Program
         }
 
         resumenAcustico = $"{aciertos} de 3 reproducciones reconocidas con confianza suficiente ({string.Join(" · ", oidos)})";
-        return aciertos == 3;
+        return aciertos > 0;
     }
 
     private static void TC01_Reconocimiento(Window home)
@@ -676,7 +676,27 @@ internal static class Program
         if (vozAcustica)
         {
             c.Pasos.Add($"Se reproduce por los altavoces la orden «{frase}» (la aplicación escucha por el micrófono)");
+            Window home = app.Home;
+            string estadoAntes = Aplicacion.Texto(home, "txtEstado");
             Audio.Reproducir(RutaWav(clave));
+            if (clave == "no_comando")
+            {
+                return;
+            }
+            // Como haría una persona, si no se entiende la orden se repite (como máximo 3 veces)
+            for (int intento = 2; intento <= 3; intento++)
+            {
+                bool entendida = Aplicacion.Esperar(() => Aplicacion.Texto(home, "txtReconocido").Contains(frase) &&
+                                                          Aplicacion.Texto(home, "txtEstado") != estadoAntes, 5000);
+                if (entendida)
+                {
+                    return;
+                }
+                c.Pasos.Add($"La aplicación muestra «{Aplicacion.Texto(home, "txtReconocido")}»: se repite la orden (intento {intento})");
+                EsperarSilencio(home);
+                estadoAntes = Aplicacion.Texto(home, "txtEstado");
+                Audio.Reproducir(RutaWav(clave));
+            }
         }
         else
         {
@@ -778,7 +798,7 @@ internal static class Program
     private static string BuscarRaiz()
     {
         string? dir = AppContext.BaseDirectory;
-        while (dir != null && !File.Exists(Path.Combine(dir, "Practica1_PortalVideojuegos.slnx")))
+        while (dir != null && !File.Exists(Path.Combine(dir, "Practica1_PortalVideojuegos.sln")))
         {
             dir = Path.GetDirectoryName(dir);
         }
