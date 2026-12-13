@@ -1,0 +1,25 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- Biblioteca de controles de usuario WPF: aquí vive TarjetaJuego.
+       Mismo framework de destino que la aplicación del catálogo. -->
+  <PropertyGroup>
+    <TargetFramework>net8.0-windows7.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <UseWPF>true</UseWPF>
+    <RootNamespace>Catalogo.Componentes</RootNamespace>
+    <AssemblyTitle>Catalogo.Componentes - Controles del catálogo de videojuegos</AssemblyTitle>
+    <Authors>Javier Alonso Yañez</Authors>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- Imagen por defecto de la propiedad Caratula, embebida en la biblioteca -->
+    <Resource Include="Recursos\sin_caratula.png" />
+    <!-- Icono del Cuadro de herramientas de Visual Studio. El diseñador WPF lo busca
+         como recurso incrustado con el nombre <Espacio de nombres>.<Control>.Icon.png -->
+    <EmbeddedResource Include="Recursos\TarjetaJuego.Icon.png" LogicalName="Catalogo.Componentes.TarjetaJuego.Icon.png" />
+    <EmbeddedResource Include="Recursos\TarjetaJuego.SmallIcon.png" LogicalName="Catalogo.Componentes.TarjetaJuego.SmallIcon.png" />
+  </ItemGroup>
+
+</Project>
