@@ -1,0 +1,286 @@
+{
+  "fecha": "2026-12-13 13:07:28",
+  "entorno": "Desarrollo · Microsoft Windows 10.0.26300 · .NET 8.0.31 · MySQL 8.4.9",
+  "modoVoz": "Audio WAV real: la aplicación reconoce los archivos con SetInputToWaveFile (--audio-wav). Se intentó antes la prueba acústica (micrófono + altavoces del portátil): 0 de 3 reproducciones reconocidas con confianza suficiente (Interacción no reconocida · Interacción no reconocida · Interacción no reconocida). Con el micrófono integrado del portátil la voz que sale de sus propios altavoces llega muy débil y la confianza queda por debajo del umbral de 0,60, así que la prueba acústica no es fiable en este equipo.",
+  "casos": [
+    {
+      "id": "TC 01",
+      "titulo": "TC 01. Reconocimiento de la interacción natural",
+      "bloque": "Interfaz natural (UD2)",
+      "descripcion": "Con el catálogo abierto, realizamos una interacción válida con la interfaz natural elegida",
+      "resultadoEsperado": "La aplicación reconoce la interacción y lo indica al usuario",
+      "pasos": [
+        "Se entrega a la aplicación el audio WAV de la orden «siguiente juego» (reconocimiento real con SetInputToWaveFile)"
+      ],
+      "resultadoObtenido": "Modo: audio WAV real con --audio-wav (SetInputToWaveFile). La barra de estado muestra «Reconocido: \"siguiente juego\" (confianza 72 %)» y la selección pasa de «Elden Ring» a «EA Sports FC 27». Mientras responde, el indicador pasa a «Hablando» con el mensaje «Seleccionado «EA Sports FC 27» (69,99 €).» y después vuelve a «Escuchando».",
+      "estado": "OK",
+      "capturas": [
+        {
+          "archivo": "TC01_reconocido.png",
+          "pie": "Indicador «Reconocido: \"siguiente juego\" (confianza 72 %)» en la barra de estado y micrófono «Escuchando»"
+        }
+      ],
+      "inicio": "2026-12-13 13:10:25"
+    },
+    {
+      "id": "TC 02",
+      "titulo": "TC 02. Acción en el catálogo mediante interacción natural",
+      "bloque": "Interfaz natural (UD2)",
+      "descripcion": "Realizamos la interacción asociada a una acción del catálogo",
+      "resultadoEsperado": "El catálogo ejecuta la acción asociada, sin usar teclado ni ratón",
+      "pasos": [
+        "Estado inicial: juego seleccionado «EA Sports FC 27», carrito (0), Total: 0,00 €",
+        "Se entrega a la aplicación el audio WAV de la orden «añadir al carrito» (reconocimiento real con SetInputToWaveFile)",
+        "Se entrega a la aplicación el audio WAV de la orden «ver carrito» (reconocimiento real con SetInputToWaveFile)",
+        "Se entrega a la aplicación el audio WAV de la orden «cerrar carrito» (reconocimiento real con SetInputToWaveFile)"
+      ],
+      "resultadoObtenido": "Modo: audio WAV real con --audio-wav (SetInputToWaveFile). Sin tocar teclado ni ratón: «añadir al carrito» → «Reconocido: \"añadir al carrito\" (confianza 71 %)»; el contador pasa de 0 a 1 y el total de «0,00 €» a «69,99 €» (+69,99 € de «EA Sports FC 27»). Respuesta: «Añadido «EA Sports FC 27» al carrito. Llevas 1 juego, total 69,99 €.». «ver carrito» abre la ventana Carrito con 1 juego(s) y «cerrar carrito» la cierra.",
+      "estado": "OK",
+      "capturas": [
+        {
+          "archivo": "TC02_antes.png",
+          "pie": "Antes de la orden: «EA Sports FC 27» seleccionado, carrito (0), Total: 0,00 €"
+        },
+        {
+          "archivo": "TC02_despues.png",
+          "pie": "Después de decir «añadir al carrito»: carrito (1) y Total: 69,99 €, sin teclado ni ratón"
+        },
+        {
+          "archivo": "TC02_ver_carrito.png",
+          "pie": "La orden «ver carrito» abre la ventana Carrito con el juego añadido por voz"
+        }
+      ],
+      "inicio": "2026-12-13 13:10:32"
+    },
+    {
+      "id": "TC 03",
+      "titulo": "TC 03. Interacción no reconocida",
+      "bloque": "Interfaz natural (UD2)",
+      "descripcion": "Realizamos una interacción que no corresponde a ninguna acción",
+      "resultadoEsperado": "La aplicación muestra al usuario el mensaje «Interacción no reconocida», no ejecuta ninguna acción y sigue funcionando con normalidad",
+      "pasos": [
+        "Se entrega a la aplicación el audio WAV de la orden «qué tiempo hace mañana» (reconocimiento real con SetInputToWaveFile)",
+        "Para comprobar que sigue funcionando, se da después una orden válida",
+        "Se entrega a la aplicación el audio WAV de la orden «siguiente juego» (reconocimiento real con SetInputToWaveFile)"
+      ],
+      "resultadoObtenido": "Modo: audio WAV real con --audio-wav (SetInputToWaveFile). Con «qué tiempo hace mañana» la aplicación muestra «Interacción no reconocida» y en la barra de estado «Interacción no reconocida (lo más parecido: \"recargar catálogo\", confianza 15 %). No se ha ejecutado ninguna acción.». No se ejecuta ninguna acción: carrito (1), «Total: 69,99 €», selección «EA Sports FC 27» sin cambios. La aplicación sigue respondiendo: a continuación «siguiente juego» selecciona «Rainbow Six Siege».",
+      "estado": "OK",
+      "capturas": [
+        {
+          "archivo": "TC03_no_reconocida.png",
+          "pie": "Frase que no es una orden: «Interacción no reconocida» y no cambia nada"
+        },
+        {
+          "archivo": "TC03_sigue_funcionando.png",
+          "pie": "Después, «siguiente juego» se reconoce con normalidad (selecciona «Rainbow Six Siege»)"
+        }
+      ],
+      "inicio": "2026-12-13 13:10:51"
+    },
+    {
+      "id": "TC 04",
+      "titulo": "TC 04. Visualización de los juegos",
+      "bloque": "Componente Juego (UD3)",
+      "descripcion": "Entramos en la Home",
+      "resultadoEsperado": "Cada juego aparece en su tarjeta con carátula, título, plataforma y precio, y los datos coinciden con la base de datos",
+      "pasos": [
+        "Se entra en la Home con un usuario válido",
+        "Se leen de la interfaz (UI Automation) el título, la plataforma y el precio de cada TarjetaJuego",
+        "Se compara con SELECT Id, Titulo, Plataforma, Precio, Caratula FROM Juegos"
+      ],
+      "resultadoObtenido": "La BD tiene 8 juegos y la Home muestra 8 tarjetas. Título, plataforma y precio coinciden en todas: Elden Ring (PC, 59,99 €); EA Sports FC 27 (PlayStation 5, 69,99 €); Rainbow Six Siege (Xbox Series X, 19,95 €); Hollow Knight (Nintendo Switch, 14,79 €); Minecraft (PC, 29,99 €); Mario Kart 8 Deluxe (Nintendo Switch, 49,95 €); Forza Horizon 5 (Xbox Series X, 39,99 €); Gran Turismo 7 (PlayStation 5, 44,90 €). 8 de 8 juegos tienen su archivo de carátula y se ve en la tarjeta.",
+      "estado": "OK",
+      "capturas": [
+        {
+          "archivo": "TC04_home.png",
+          "pie": "Home: una TarjetaJuego por cada juego de la tabla Juegos"
+        }
+      ],
+      "inicio": "2026-12-13 13:08:23"
+    },
+    {
+      "id": "TC 05",
+      "titulo": "TC 05. Alta de un juego nuevo",
+      "bloque": "Catálogo y carrito",
+      "descripcion": "Insertamos un juego nuevo en la tabla Juegos y volvemos a la Home",
+      "resultadoEsperado": "Aparece la tarjeta del nuevo juego (captura del INSERT en MySQL y de la Home)",
+      "pasos": [
+        "Se ejecuta sql/tc05_insert_juego_nuevo.sql con mysql.exe en una consola (INSERT + SELECT de la fila nueva)",
+        "En la Home se pulsa «Recargar catálogo» (F5)",
+        "Se hace clic en la tarjeta nueva para seleccionarla"
+      ],
+      "resultadoObtenido": "El INSERT crea el juego Id 9 «Hades II» (PC, 29,50 €). Tras «Recargar catálogo» la Home pasa de 8 a 9 tarjetas y la nueva muestra «Hades II | PC | 29,50 €».",
+      "estado": "OK",
+      "capturas": [
+        {
+          "archivo": "TC05_insert_mysql.png",
+          "pie": "INSERT del juego nuevo en MySQL y SELECT que muestra la fila"
+        },
+        {
+          "archivo": "TC05_home.png",
+          "pie": "Home tras recargar: aparece la tarjeta de «Hades II» (seleccionada)"
+        }
+      ],
+      "inicio": "2026-12-13 13:08:23"
+    },
+    {
+      "id": "TC 06",
+      "titulo": "TC 06. Añadir al carrito",
+      "bloque": "Catálogo y carrito",
+      "descripcion": "Pulsamos \"Añadir al carrito\" en una tarjeta",
+      "resultadoEsperado": "El contador del carrito sube en 1 y el total suma el precio del juego",
+      "pasos": [
+        "Carrito vacío: contador 0, total 0,00 €",
+        "Se pulsa «Añadir al carrito» en la tarjeta de «Elden Ring» (59,99 €)"
+      ],
+      "resultadoObtenido": "El contador pasa de 0 a 1 y el total de 0,00 € a «59,99 €» (0,00 € + 59,99 €). Barra de estado: «Añadido «Elden Ring» al carrito. Llevas 1 juego, total 59,99 €.».",
+      "estado": "OK",
+      "capturas": [
+        {
+          "archivo": "TC06_antes.png",
+          "pie": "Antes: carrito (0) y total 0,00 €; «Elden Ring» seleccionado"
+        },
+        {
+          "archivo": "TC06_despues.png",
+          "pie": "Después: el contador sube a 1 y el total suma 59,99 €"
+        }
+      ],
+      "inicio": "2026-12-13 13:08:31"
+    },
+    {
+      "id": "TC 07",
+      "titulo": "TC 07. Añadir varios juegos",
+      "bloque": "Catálogo y carrito",
+      "descripcion": "Añadimos 3 juegos distintos",
+      "resultadoEsperado": "El contador marca 3 y el total es la suma de los tres precios",
+      "pasos": [
+        "Se abre de nuevo la aplicación e inicia sesión: carrito vacío (contador 0)",
+        "Se pulsa «Añadir al carrito» en «Rainbow Six Siege» (19,95 €)",
+        "Se pulsa «Añadir al carrito» en «Hollow Knight» (14,79 €)",
+        "Se pulsa «Añadir al carrito» en «Minecraft» (29,99 €)"
+      ],
+      "resultadoObtenido": "El contador marca 3 y la Home muestra «Total: 64,73 €». Suma esperada: 19,95 € + 14,79 € + 29,99 € = 64,73 €.",
+      "estado": "OK",
+      "capturas": [
+        {
+          "archivo": "TC07_tres_juegos.png",
+          "pie": "Tres juegos añadidos: contador 3 y total 64,73 €"
+        }
+      ],
+      "inicio": "2026-12-13 13:08:55"
+    },
+    {
+      "id": "TC 08",
+      "titulo": "TC 08. Ver el carrito",
+      "bloque": "Catálogo y carrito",
+      "descripcion": "Abrimos la ventana Carrito",
+      "resultadoEsperado": "Aparecen los juegos añadidos con su precio y el total",
+      "pasos": [
+        "Con 3 juegos en el carrito se pulsa el botón «Carrito (3)» de la Home",
+        "Se leen las filas de la tabla y el total de la ventana Carrito"
+      ],
+      "resultadoObtenido": "La ventana «Portal Gamer · Carrito» muestra 3 filas: Rainbow Six Siege | Xbox Series X | 19,95 €; Hollow Knight | Nintendo Switch | 14,79 €; Minecraft | PC | 29,99 €. Total: 64,73 €.",
+      "estado": "OK",
+      "capturas": [
+        {
+          "archivo": "TC08_carrito.png",
+          "pie": "Ventana Carrito con los tres juegos, su precio y el total"
+        }
+      ],
+      "inicio": "2026-12-13 13:09:24"
+    },
+    {
+      "id": "TC 09",
+      "titulo": "TC 09. Quitar un juego del carrito",
+      "bloque": "Catálogo y carrito",
+      "descripcion": "En la ventana Carrito quitamos uno de los juegos",
+      "resultadoEsperado": "El juego desaparece de la lista y el total se actualiza",
+      "pasos": [
+        "Se selecciona la fila «Rainbow Six Siege» (19,95 €); total 64,73 €",
+        "Se pulsa «Quitar juego»"
+      ],
+      "resultadoObtenido": "La tabla pasa a 2 filas (Hollow Knight; Minecraft), sin «Rainbow Six Siege». Total del carrito: 64,73 € → 44,78 €. En la Home: «Carrito (2)» y «Total: 44,78 €».",
+      "estado": "OK",
+      "capturas": [
+        {
+          "archivo": "TC09_antes.png",
+          "pie": "Antes de quitar: «Rainbow Six Siege» seleccionado, total 64,73 €"
+        },
+        {
+          "archivo": "TC09_despues.png",
+          "pie": "Después: «Rainbow Six Siege» ya no está; el total del carrito y de la Home baja a 44,78 €"
+        }
+      ],
+      "inicio": "2026-12-13 13:09:27"
+    },
+    {
+      "id": "TC 10",
+      "titulo": "TC 10. Vaciar el carrito",
+      "bloque": "Catálogo y carrito",
+      "descripcion": "En la ventana Carrito pulsamos \"Vaciar\"",
+      "resultadoEsperado": "El carrito queda sin juegos y el total a 0",
+      "pasos": [
+        "Se pulsa «Vaciar»",
+        "Se confirma con «Sí»"
+      ],
+      "resultadoObtenido": "La tabla queda con 0 juegos y se muestra «El carrito está vacío». Total: 0,00 €. Botones Quitar y Vaciar deshabilitados. Home: «Carrito (0)», «Total: 0,00 €».",
+      "estado": "OK",
+      "capturas": [
+        {
+          "archivo": "TC10_confirmacion.png",
+          "pie": "Se pide confirmación antes de vaciar el carrito"
+        },
+        {
+          "archivo": "TC10_vacio.png",
+          "pie": "Carrito vacío: «El carrito está vacío», total 0,00 € y la Home con Carrito (0)"
+        }
+      ],
+      "inicio": "2026-12-13 13:09:33"
+    },
+    {
+      "id": "TC 11",
+      "titulo": "TC 11. Regresión: login correcto",
+      "bloque": "Regresión login (P3)",
+      "descripcion": "Con la aplicación recién abierta, iniciamos sesión con un usuario válido de la tabla Usuarios",
+      "resultadoEsperado": "Se abre la Home del catálogo con los juegos de la base de datos (el login de la P3 funciona igual)",
+      "pasos": [
+        "Se ejecuta database.sql desde cero y se abre la aplicación (Release)",
+        "Se escribe el usuario «alumno» y su contraseña (el PasswordBox la oculta)",
+        "Se pulsa «INICIAR SESIÓN»"
+      ],
+      "resultadoObtenido": "Se abre la ventana «Portal Gamer · Catálogo de videojuegos» con 8 tarjetas y la ventana de login se oculta. Barra de estado: «Escuchando por el micrófono. Di «ayuda» para oír las órdenes.».",
+      "estado": "OK",
+      "capturas": [
+        {
+          "archivo": "TC11_login.png",
+          "pie": "Login de la Práctica 3 relleno con un usuario válido; la contraseña aparece oculta"
+        },
+        {
+          "archivo": "TC11_home.png",
+          "pie": "Tras el login correcto se abre la Home con el catálogo"
+        }
+      ],
+      "inicio": "2026-12-13 13:07:28"
+    },
+    {
+      "id": "TC 12",
+      "titulo": "TC 12. Regresión: login incorrecto",
+      "bloque": "Regresión login (P3)",
+      "descripcion": "Cerramos sesión e intentamos entrar con una contraseña incorrecta",
+      "resultadoEsperado": "Se muestra «Usuario o contraseña incorrectos» y no se entra en la Home",
+      "pasos": [
+        "En la Home se pulsa «CERRAR SESIÓN»: vuelve la ventana de login",
+        "Se escribe el usuario «alumno» con una contraseña incorrecta y se pulsa «INICIAR SESIÓN»"
+      ],
+      "resultadoObtenido": "La aplicación muestra el mensaje «Usuario o contraseña incorrectos» y no se abre la Home; se sigue en la ventana de login.",
+      "estado": "OK",
+      "capturas": [
+        {
+          "archivo": "TC12_login_incorrecto.png",
+          "pie": "Login con contraseña incorrecta: mensaje de error y no se entra"
+        }
+      ],
+      "inicio": "2026-12-13 13:07:52"
+    }
+  ]
+}

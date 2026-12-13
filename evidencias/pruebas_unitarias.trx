@@ -1,0 +1,136 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TestRun id="9778f8a7-9ed3-44d8-856f-4761217190f9" name="javil@JAVI-LENOVO 2026-12-13 12:59:43" runUser="JAVI-LENOVO\javil" xmlns="http://microsoft.com/schemas/VisualStudio/TeamTest/2010">
+  <Times creation="2026-12-13T12:59:43.1186843+01:00" queuing="2026-12-13T12:59:43.1186848+01:00" start="2026-12-13T12:59:42.0218331+01:00" finish="2026-12-13T12:59:43.1444194+01:00" />
+  <TestSettings name="default" id="dd6a933f-e7d3-4a25-b6df-aa259787fe27">
+    <Deployment runDeploymentRoot="javil_JAVI-LENOVO_2026-12-13_12_59_43" />
+  </TestSettings>
+  <Results>
+    <UnitTestResult executionId="ccce4336-0011-46a4-a7a0-5bb4d4ec23ec" testId="d98bcad8-6514-bb4e-ed34-c80d7b6a2a9d" testName="Catalogo.Tests.CarritoTests.Agregar_JuegoRepetido_NoSeDuplica" computerName="JAVI-LENOVO" duration="00:00:00.0001889" startTime="2026-12-13T12:59:43.0722531+01:00" endTime="2026-12-13T12:59:43.0722531+01:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="ccce4336-0011-46a4-a7a0-5bb4d4ec23ec" />
+    <UnitTestResult executionId="896ff435-1305-47dd-adc0-c7e2701c4ff6" testId="9b2992b0-9101-ebdf-9abf-68f50b03ee24" testName="Catalogo.Tests.CarritoTests.Vaciar_DejaCantidadYTotalACero" computerName="JAVI-LENOVO" duration="00:00:00.0001571" startTime="2026-12-13T12:59:43.0720764+01:00" endTime="2026-12-13T12:59:43.0720764+01:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="896ff435-1305-47dd-adc0-c7e2701c4ff6" />
+    <UnitTestResult executionId="91d29f4f-7f28-4836-8197-c9146ed90326" testId="796ed6fd-fd90-34b8-f9d2-15186eca1792" testName="Catalogo.Tests.CarritoTests.Agregar_JuegoNuevo_SubeCantidadYTotal" computerName="JAVI-LENOVO" duration="00:00:00.0137366" startTime="2026-12-13T12:59:43.0440505+01:00" endTime="2026-12-13T12:59:43.0440508+01:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="91d29f4f-7f28-4836-8197-c9146ed90326" />
+    <UnitTestResult executionId="b4c58714-b81b-4039-b5cd-0ebdd663892e" testId="bc7a732f-9a7b-3e0a-f59c-b0a6b0eacae1" testName="Catalogo.Tests.CarritoTests.CarritoCambiado_NoSeLanzaSiNoCambiaNada" computerName="JAVI-LENOVO" duration="00:00:00.0001547" startTime="2026-12-13T12:59:43.0721155+01:00" endTime="2026-12-13T12:59:43.0721155+01:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="b4c58714-b81b-4039-b5cd-0ebdd663892e" />
+    <UnitTestResult executionId="a4fd182a-2671-4fff-8d65-350538303e94" testId="03d2863d-2270-d72d-eed3-f327f4cfb0bd" testName="Catalogo.Tests.CarritoTests.Total_ConDecimales_EsLaSumaExacta" computerName="JAVI-LENOVO" duration="00:00:00.0001515" startTime="2026-12-13T12:59:43.0721501+01:00" endTime="2026-12-13T12:59:43.0721502+01:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="a4fd182a-2671-4fff-8d65-350538303e94" />
+    <UnitTestResult executionId="6ba6b912-b2fd-4a03-bb0d-9c04cf0675ad" testId="d4888ba6-9b7d-c6f3-bae1-ca4443f93421" testName="Catalogo.Tests.CarritoEventArgsTests.Propiedades_SonDeSoloLectura" computerName="JAVI-LENOVO" duration="00:00:00.0003381" startTime="2026-12-13T12:59:43.0451759+01:00" endTime="2026-12-13T12:59:43.0451760+01:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="6ba6b912-b2fd-4a03-bb0d-9c04cf0675ad" />
+    <UnitTestResult executionId="31d595ce-0f30-470d-9d40-535eeaa2268a" testId="4bed26fc-df88-923d-0d9e-19e7e19ae8b7" testName="Catalogo.Tests.CarritoTests.Quitar_JuegoExistente_LoEliminaYActualizaTotal" computerName="JAVI-LENOVO" duration="00:00:00.0001967" startTime="2026-12-13T12:59:43.0722204+01:00" endTime="2026-12-13T12:59:43.0722205+01:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="31d595ce-0f30-470d-9d40-535eeaa2268a" />
+    <UnitTestResult executionId="e75dce0f-f814-49c7-8960-5e223496d401" testId="96ed8a70-ab9b-2dbc-e477-bd5448d0050f" testName="Catalogo.Tests.CarritoEventArgsTests.FormatoMoneda_UsaFormatoEspanol(importe: &quot;59.99&quot;, esperado: &quot;59,99 €&quot;)" computerName="JAVI-LENOVO" duration="00:00:00.0000098" startTime="2026-12-13T12:59:43.0449071+01:00" endTime="2026-12-13T12:59:43.0449071+01:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="e75dce0f-f814-49c7-8960-5e223496d401" />
+    <UnitTestResult executionId="0cf07dc0-7fec-4e38-af93-96d1f44c026b" testId="6a13581a-3625-519a-f431-e33918fe7702" testName="Catalogo.Tests.CarritoTests.CarritoCambiado_EmisorEsElPropioCarrito" computerName="JAVI-LENOVO" duration="00:00:00.0001613" startTime="2026-12-13T12:59:43.0720083+01:00" endTime="2026-12-13T12:59:43.0720084+01:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="0cf07dc0-7fec-4e38-af93-96d1f44c026b" />
+    <UnitTestResult executionId="b88146c1-be64-4f90-918b-a673390aaa97" testId="92ffeed7-06d9-f71e-b1b5-7389e57ec3ca" testName="Catalogo.Tests.CarritoTests.CarritoCambiado_SeLanzaAlAgregarQuitarYVaciar" computerName="JAVI-LENOVO" duration="00:00:00.0015626" startTime="2026-12-13T12:59:43.0451923+01:00" endTime="2026-12-13T12:59:43.0451924+01:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="b88146c1-be64-4f90-918b-a673390aaa97" />
+    <UnitTestResult executionId="637a4c1b-df7c-4a00-bac5-aa6d5ce2a053" testId="db72e160-22f6-2aa9-7c1e-029ba06f7109" testName="Catalogo.Tests.CarritoTests.Juegos_EsDeSoloLectura" computerName="JAVI-LENOVO" duration="00:00:00.0009715" startTime="2026-12-13T12:59:43.0721838+01:00" endTime="2026-12-13T12:59:43.0721838+01:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="637a4c1b-df7c-4a00-bac5-aa6d5ce2a053" />
+    <UnitTestResult executionId="ccb86b86-5470-48b8-8676-b1f5e3560892" testId="cf6c47b9-8b72-facb-008d-91b4513491fc" testName="Catalogo.Tests.CarritoEventArgsTests.FormatoMoneda_UsaFormatoEspanol(importe: &quot;154.97&quot;, esperado: &quot;154,97 €&quot;)" computerName="JAVI-LENOVO" duration="00:00:00.0002276" startTime="2026-12-13T12:59:43.0448477+01:00" endTime="2026-12-13T12:59:43.0448478+01:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="ccb86b86-5470-48b8-8676-b1f5e3560892" />
+    <UnitTestResult executionId="5d26983b-856a-4344-9c6a-42ab2274cb71" testId="613b13da-52cb-b252-3758-8ee911d1a533" testName="Catalogo.Tests.CarritoTests.Agregar_Null_LanzaExcepcion" computerName="JAVI-LENOVO" duration="00:00:00.0011607" startTime="2026-12-13T12:59:43.0718325+01:00" endTime="2026-12-13T12:59:43.0718326+01:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="5d26983b-856a-4344-9c6a-42ab2274cb71" />
+    <UnitTestResult executionId="43c3f9c5-4b3a-49c9-ac6b-5b7ba6ef4f85" testId="0b2c9053-3b8f-aef1-f075-33db3834dc79" testName="Catalogo.Tests.CarritoTests.Quitar_JuegoQueNoEsta_DevuelveFalseYNoCambiaNada" computerName="JAVI-LENOVO" duration="00:00:00.0003390" startTime="2026-12-13T12:59:43.0452372+01:00" endTime="2026-12-13T12:59:43.0452372+01:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="43c3f9c5-4b3a-49c9-ac6b-5b7ba6ef4f85" />
+    <UnitTestResult executionId="a083ecd0-c13a-47ba-b9c0-cd8f040ae106" testId="c41abc65-5d66-7879-20e0-ea3d162070d7" testName="Catalogo.Tests.CarritoEventArgsTests.FormatoMoneda_UsaFormatoEspanol(importe: &quot;1234.5&quot;, esperado: &quot;1.234,50 €&quot;)" computerName="JAVI-LENOVO" duration="00:00:00.0000040" startTime="2026-12-13T12:59:43.0450980+01:00" endTime="2026-12-13T12:59:43.0450980+01:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="a083ecd0-c13a-47ba-b9c0-cd8f040ae106" />
+    <UnitTestResult executionId="d04ff718-919f-4499-8793-9760d22f1ae6" testId="759c9a04-6d0b-086b-5174-854b6477e019" testName="Catalogo.Tests.CarritoTests.CarritoNuevo_EstaVacio" computerName="JAVI-LENOVO" duration="00:00:00.0010282" startTime="2026-12-13T12:59:43.0720463+01:00" endTime="2026-12-13T12:59:43.0720464+01:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="d04ff718-919f-4499-8793-9760d22f1ae6" />
+    <UnitTestResult executionId="aa81e891-b927-4db4-97d0-3581f6d2e39f" testId="64e96825-c5d3-5d15-a355-0ac41491cf4b" testName="Catalogo.Tests.CarritoEventArgsTests.FormatoMoneda_UsaFormatoEspanol(importe: &quot;0&quot;, esperado: &quot;0,00 €&quot;)" computerName="JAVI-LENOVO" duration="00:00:00.0126937" startTime="2026-12-13T12:59:43.0413809+01:00" endTime="2026-12-13T12:59:43.0414061+01:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="aa81e891-b927-4db4-97d0-3581f6d2e39f" />
+    <UnitTestResult executionId="acd84f7d-26be-4e1b-b527-61a97d1c2e70" testId="863f7c4c-4cf7-1238-c7b3-7f091b40a14c" testName="Catalogo.Tests.CarritoEventArgsTests.Constructor_GuardaLosDatosDelJuego" computerName="JAVI-LENOVO" duration="00:00:00.0003673" startTime="2026-12-13T12:59:43.0451446+01:00" endTime="2026-12-13T12:59:43.0451446+01:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="acd84f7d-26be-4e1b-b527-61a97d1c2e70" />
+  </Results>
+  <TestDefinitions>
+    <UnitTest name="Catalogo.Tests.CarritoTests.Agregar_Null_LanzaExcepcion" storage="c:\users\javil\source\repos\catalogo-practica4\catalogo.tests\bin\release\net8.0-windows7.0\catalogo.tests.dll" id="613b13da-52cb-b252-3758-8ee911d1a533">
+      <Execution id="5d26983b-856a-4344-9c6a-42ab2274cb71" />
+      <TestMethod codeBase="C:\Users\javil\source\repos\Catalogo-Practica4\Catalogo.Tests\bin\Release\net8.0-windows7.0\Catalogo.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Catalogo.Tests.CarritoTests" name="Agregar_Null_LanzaExcepcion" />
+    </UnitTest>
+    <UnitTest name="Catalogo.Tests.CarritoEventArgsTests.FormatoMoneda_UsaFormatoEspanol(importe: &quot;59.99&quot;, esperado: &quot;59,99 €&quot;)" storage="c:\users\javil\source\repos\catalogo-practica4\catalogo.tests\bin\release\net8.0-windows7.0\catalogo.tests.dll" id="96ed8a70-ab9b-2dbc-e477-bd5448d0050f">
+      <Execution id="e75dce0f-f814-49c7-8960-5e223496d401" />
+      <TestMethod codeBase="C:\Users\javil\source\repos\Catalogo-Practica4\Catalogo.Tests\bin\Release\net8.0-windows7.0\Catalogo.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Catalogo.Tests.CarritoEventArgsTests" name="FormatoMoneda_UsaFormatoEspanol" />
+    </UnitTest>
+    <UnitTest name="Catalogo.Tests.CarritoTests.CarritoNuevo_EstaVacio" storage="c:\users\javil\source\repos\catalogo-practica4\catalogo.tests\bin\release\net8.0-windows7.0\catalogo.tests.dll" id="759c9a04-6d0b-086b-5174-854b6477e019">
+      <Execution id="d04ff718-919f-4499-8793-9760d22f1ae6" />
+      <TestMethod codeBase="C:\Users\javil\source\repos\Catalogo-Practica4\Catalogo.Tests\bin\Release\net8.0-windows7.0\Catalogo.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Catalogo.Tests.CarritoTests" name="CarritoNuevo_EstaVacio" />
+    </UnitTest>
+    <UnitTest name="Catalogo.Tests.CarritoTests.Agregar_JuegoRepetido_NoSeDuplica" storage="c:\users\javil\source\repos\catalogo-practica4\catalogo.tests\bin\release\net8.0-windows7.0\catalogo.tests.dll" id="d98bcad8-6514-bb4e-ed34-c80d7b6a2a9d">
+      <Execution id="ccce4336-0011-46a4-a7a0-5bb4d4ec23ec" />
+      <TestMethod codeBase="C:\Users\javil\source\repos\Catalogo-Practica4\Catalogo.Tests\bin\Release\net8.0-windows7.0\Catalogo.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Catalogo.Tests.CarritoTests" name="Agregar_JuegoRepetido_NoSeDuplica" />
+    </UnitTest>
+    <UnitTest name="Catalogo.Tests.CarritoTests.Vaciar_DejaCantidadYTotalACero" storage="c:\users\javil\source\repos\catalogo-practica4\catalogo.tests\bin\release\net8.0-windows7.0\catalogo.tests.dll" id="9b2992b0-9101-ebdf-9abf-68f50b03ee24">
+      <Execution id="896ff435-1305-47dd-adc0-c7e2701c4ff6" />
+      <TestMethod codeBase="C:\Users\javil\source\repos\Catalogo-Practica4\Catalogo.Tests\bin\Release\net8.0-windows7.0\Catalogo.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Catalogo.Tests.CarritoTests" name="Vaciar_DejaCantidadYTotalACero" />
+    </UnitTest>
+    <UnitTest name="Catalogo.Tests.CarritoTests.Total_ConDecimales_EsLaSumaExacta" storage="c:\users\javil\source\repos\catalogo-practica4\catalogo.tests\bin\release\net8.0-windows7.0\catalogo.tests.dll" id="03d2863d-2270-d72d-eed3-f327f4cfb0bd">
+      <Execution id="a4fd182a-2671-4fff-8d65-350538303e94" />
+      <TestMethod codeBase="C:\Users\javil\source\repos\Catalogo-Practica4\Catalogo.Tests\bin\Release\net8.0-windows7.0\Catalogo.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Catalogo.Tests.CarritoTests" name="Total_ConDecimales_EsLaSumaExacta" />
+    </UnitTest>
+    <UnitTest name="Catalogo.Tests.CarritoEventArgsTests.FormatoMoneda_UsaFormatoEspanol(importe: &quot;0&quot;, esperado: &quot;0,00 €&quot;)" storage="c:\users\javil\source\repos\catalogo-practica4\catalogo.tests\bin\release\net8.0-windows7.0\catalogo.tests.dll" id="64e96825-c5d3-5d15-a355-0ac41491cf4b">
+      <Execution id="aa81e891-b927-4db4-97d0-3581f6d2e39f" />
+      <TestMethod codeBase="C:\Users\javil\source\repos\Catalogo-Practica4\Catalogo.Tests\bin\Release\net8.0-windows7.0\Catalogo.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Catalogo.Tests.CarritoEventArgsTests" name="FormatoMoneda_UsaFormatoEspanol" />
+    </UnitTest>
+    <UnitTest name="Catalogo.Tests.CarritoTests.Quitar_JuegoExistente_LoEliminaYActualizaTotal" storage="c:\users\javil\source\repos\catalogo-practica4\catalogo.tests\bin\release\net8.0-windows7.0\catalogo.tests.dll" id="4bed26fc-df88-923d-0d9e-19e7e19ae8b7">
+      <Execution id="31d595ce-0f30-470d-9d40-535eeaa2268a" />
+      <TestMethod codeBase="C:\Users\javil\source\repos\Catalogo-Practica4\Catalogo.Tests\bin\Release\net8.0-windows7.0\Catalogo.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Catalogo.Tests.CarritoTests" name="Quitar_JuegoExistente_LoEliminaYActualizaTotal" />
+    </UnitTest>
+    <UnitTest name="Catalogo.Tests.CarritoEventArgsTests.Constructor_GuardaLosDatosDelJuego" storage="c:\users\javil\source\repos\catalogo-practica4\catalogo.tests\bin\release\net8.0-windows7.0\catalogo.tests.dll" id="863f7c4c-4cf7-1238-c7b3-7f091b40a14c">
+      <Execution id="acd84f7d-26be-4e1b-b527-61a97d1c2e70" />
+      <TestMethod codeBase="C:\Users\javil\source\repos\Catalogo-Practica4\Catalogo.Tests\bin\Release\net8.0-windows7.0\Catalogo.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Catalogo.Tests.CarritoEventArgsTests" name="Constructor_GuardaLosDatosDelJuego" />
+    </UnitTest>
+    <UnitTest name="Catalogo.Tests.CarritoTests.CarritoCambiado_SeLanzaAlAgregarQuitarYVaciar" storage="c:\users\javil\source\repos\catalogo-practica4\catalogo.tests\bin\release\net8.0-windows7.0\catalogo.tests.dll" id="92ffeed7-06d9-f71e-b1b5-7389e57ec3ca">
+      <Execution id="b88146c1-be64-4f90-918b-a673390aaa97" />
+      <TestMethod codeBase="C:\Users\javil\source\repos\Catalogo-Practica4\Catalogo.Tests\bin\Release\net8.0-windows7.0\Catalogo.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Catalogo.Tests.CarritoTests" name="CarritoCambiado_SeLanzaAlAgregarQuitarYVaciar" />
+    </UnitTest>
+    <UnitTest name="Catalogo.Tests.CarritoEventArgsTests.Propiedades_SonDeSoloLectura" storage="c:\users\javil\source\repos\catalogo-practica4\catalogo.tests\bin\release\net8.0-windows7.0\catalogo.tests.dll" id="d4888ba6-9b7d-c6f3-bae1-ca4443f93421">
+      <Execution id="6ba6b912-b2fd-4a03-bb0d-9c04cf0675ad" />
+      <TestMethod codeBase="C:\Users\javil\source\repos\Catalogo-Practica4\Catalogo.Tests\bin\Release\net8.0-windows7.0\Catalogo.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Catalogo.Tests.CarritoEventArgsTests" name="Propiedades_SonDeSoloLectura" />
+    </UnitTest>
+    <UnitTest name="Catalogo.Tests.CarritoTests.Quitar_JuegoQueNoEsta_DevuelveFalseYNoCambiaNada" storage="c:\users\javil\source\repos\catalogo-practica4\catalogo.tests\bin\release\net8.0-windows7.0\catalogo.tests.dll" id="0b2c9053-3b8f-aef1-f075-33db3834dc79">
+      <Execution id="43c3f9c5-4b3a-49c9-ac6b-5b7ba6ef4f85" />
+      <TestMethod codeBase="C:\Users\javil\source\repos\Catalogo-Practica4\Catalogo.Tests\bin\Release\net8.0-windows7.0\Catalogo.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Catalogo.Tests.CarritoTests" name="Quitar_JuegoQueNoEsta_DevuelveFalseYNoCambiaNada" />
+    </UnitTest>
+    <UnitTest name="Catalogo.Tests.CarritoTests.Agregar_JuegoNuevo_SubeCantidadYTotal" storage="c:\users\javil\source\repos\catalogo-practica4\catalogo.tests\bin\release\net8.0-windows7.0\catalogo.tests.dll" id="796ed6fd-fd90-34b8-f9d2-15186eca1792">
+      <Execution id="91d29f4f-7f28-4836-8197-c9146ed90326" />
+      <TestMethod codeBase="C:\Users\javil\source\repos\Catalogo-Practica4\Catalogo.Tests\bin\Release\net8.0-windows7.0\Catalogo.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Catalogo.Tests.CarritoTests" name="Agregar_JuegoNuevo_SubeCantidadYTotal" />
+    </UnitTest>
+    <UnitTest name="Catalogo.Tests.CarritoTests.Juegos_EsDeSoloLectura" storage="c:\users\javil\source\repos\catalogo-practica4\catalogo.tests\bin\release\net8.0-windows7.0\catalogo.tests.dll" id="db72e160-22f6-2aa9-7c1e-029ba06f7109">
+      <Execution id="637a4c1b-df7c-4a00-bac5-aa6d5ce2a053" />
+      <TestMethod codeBase="C:\Users\javil\source\repos\Catalogo-Practica4\Catalogo.Tests\bin\Release\net8.0-windows7.0\Catalogo.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Catalogo.Tests.CarritoTests" name="Juegos_EsDeSoloLectura" />
+    </UnitTest>
+    <UnitTest name="Catalogo.Tests.CarritoTests.CarritoCambiado_EmisorEsElPropioCarrito" storage="c:\users\javil\source\repos\catalogo-practica4\catalogo.tests\bin\release\net8.0-windows7.0\catalogo.tests.dll" id="6a13581a-3625-519a-f431-e33918fe7702">
+      <Execution id="0cf07dc0-7fec-4e38-af93-96d1f44c026b" />
+      <TestMethod codeBase="C:\Users\javil\source\repos\Catalogo-Practica4\Catalogo.Tests\bin\Release\net8.0-windows7.0\Catalogo.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Catalogo.Tests.CarritoTests" name="CarritoCambiado_EmisorEsElPropioCarrito" />
+    </UnitTest>
+    <UnitTest name="Catalogo.Tests.CarritoEventArgsTests.FormatoMoneda_UsaFormatoEspanol(importe: &quot;1234.5&quot;, esperado: &quot;1.234,50 €&quot;)" storage="c:\users\javil\source\repos\catalogo-practica4\catalogo.tests\bin\release\net8.0-windows7.0\catalogo.tests.dll" id="c41abc65-5d66-7879-20e0-ea3d162070d7">
+      <Execution id="a083ecd0-c13a-47ba-b9c0-cd8f040ae106" />
+      <TestMethod codeBase="C:\Users\javil\source\repos\Catalogo-Practica4\Catalogo.Tests\bin\Release\net8.0-windows7.0\Catalogo.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Catalogo.Tests.CarritoEventArgsTests" name="FormatoMoneda_UsaFormatoEspanol" />
+    </UnitTest>
+    <UnitTest name="Catalogo.Tests.CarritoEventArgsTests.FormatoMoneda_UsaFormatoEspanol(importe: &quot;154.97&quot;, esperado: &quot;154,97 €&quot;)" storage="c:\users\javil\source\repos\catalogo-practica4\catalogo.tests\bin\release\net8.0-windows7.0\catalogo.tests.dll" id="cf6c47b9-8b72-facb-008d-91b4513491fc">
+      <Execution id="ccb86b86-5470-48b8-8676-b1f5e3560892" />
+      <TestMethod codeBase="C:\Users\javil\source\repos\Catalogo-Practica4\Catalogo.Tests\bin\Release\net8.0-windows7.0\Catalogo.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Catalogo.Tests.CarritoEventArgsTests" name="FormatoMoneda_UsaFormatoEspanol" />
+    </UnitTest>
+    <UnitTest name="Catalogo.Tests.CarritoTests.CarritoCambiado_NoSeLanzaSiNoCambiaNada" storage="c:\users\javil\source\repos\catalogo-practica4\catalogo.tests\bin\release\net8.0-windows7.0\catalogo.tests.dll" id="bc7a732f-9a7b-3e0a-f59c-b0a6b0eacae1">
+      <Execution id="b4c58714-b81b-4039-b5cd-0ebdd663892e" />
+      <TestMethod codeBase="C:\Users\javil\source\repos\Catalogo-Practica4\Catalogo.Tests\bin\Release\net8.0-windows7.0\Catalogo.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Catalogo.Tests.CarritoTests" name="CarritoCambiado_NoSeLanzaSiNoCambiaNada" />
+    </UnitTest>
+  </TestDefinitions>
+  <TestEntries>
+    <TestEntry testId="d98bcad8-6514-bb4e-ed34-c80d7b6a2a9d" executionId="ccce4336-0011-46a4-a7a0-5bb4d4ec23ec" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="9b2992b0-9101-ebdf-9abf-68f50b03ee24" executionId="896ff435-1305-47dd-adc0-c7e2701c4ff6" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="796ed6fd-fd90-34b8-f9d2-15186eca1792" executionId="91d29f4f-7f28-4836-8197-c9146ed90326" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="bc7a732f-9a7b-3e0a-f59c-b0a6b0eacae1" executionId="b4c58714-b81b-4039-b5cd-0ebdd663892e" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="03d2863d-2270-d72d-eed3-f327f4cfb0bd" executionId="a4fd182a-2671-4fff-8d65-350538303e94" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="d4888ba6-9b7d-c6f3-bae1-ca4443f93421" executionId="6ba6b912-b2fd-4a03-bb0d-9c04cf0675ad" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="4bed26fc-df88-923d-0d9e-19e7e19ae8b7" executionId="31d595ce-0f30-470d-9d40-535eeaa2268a" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="96ed8a70-ab9b-2dbc-e477-bd5448d0050f" executionId="e75dce0f-f814-49c7-8960-5e223496d401" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="6a13581a-3625-519a-f431-e33918fe7702" executionId="0cf07dc0-7fec-4e38-af93-96d1f44c026b" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="92ffeed7-06d9-f71e-b1b5-7389e57ec3ca" executionId="b88146c1-be64-4f90-918b-a673390aaa97" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="db72e160-22f6-2aa9-7c1e-029ba06f7109" executionId="637a4c1b-df7c-4a00-bac5-aa6d5ce2a053" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="cf6c47b9-8b72-facb-008d-91b4513491fc" executionId="ccb86b86-5470-48b8-8676-b1f5e3560892" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="613b13da-52cb-b252-3758-8ee911d1a533" executionId="5d26983b-856a-4344-9c6a-42ab2274cb71" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="0b2c9053-3b8f-aef1-f075-33db3834dc79" executionId="43c3f9c5-4b3a-49c9-ac6b-5b7ba6ef4f85" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="c41abc65-5d66-7879-20e0-ea3d162070d7" executionId="a083ecd0-c13a-47ba-b9c0-cd8f040ae106" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="759c9a04-6d0b-086b-5174-854b6477e019" executionId="d04ff718-919f-4499-8793-9760d22f1ae6" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="64e96825-c5d3-5d15-a355-0ac41491cf4b" executionId="aa81e891-b927-4db4-97d0-3581f6d2e39f" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="863f7c4c-4cf7-1238-c7b3-7f091b40a14c" executionId="acd84f7d-26be-4e1b-b527-61a97d1c2e70" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+  </TestEntries>
+  <TestLists>
+    <TestList name="Resultados sin formato de lista" id="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestList name="Todos los resultados cargados" id="19431567-8539-422a-85d7-44ee4e166bda" />
+  </TestLists>
+  <ResultSummary outcome="Completed">
+    <Counters total="18" executed="18" passed="18" failed="0" error="0" timeout="0" aborted="0" inconclusive="0" passedButRunAborted="0" notRunnable="0" notExecuted="0" disconnected="0" warning="0" completed="0" inProgress="0" pending="0" />
+    <Output>
+      <StdOut>[xUnit.net 00:00:00.00] xUnit.net VSTest Adapter v2.8.2+699d445a1a (64-bit .NET 8.0.31)&#xD;
+[xUnit.net 00:00:00.09]   Discovering: Catalogo.Tests&#xD;
+[xUnit.net 00:00:00.16]   Discovered:  Catalogo.Tests&#xD;
+[xUnit.net 00:00:00.17]   Starting:    Catalogo.Tests&#xD;
+[xUnit.net 00:00:00.29]   Finished:    Catalogo.Tests&#xD;
+</StdOut>
+    </Output>
+  </ResultSummary>
+</TestRun>
