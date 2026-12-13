@@ -3,15 +3,20 @@ using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Media;
 using MySql.Data.MySqlClient;
-using Practica1_PortalVideojuegos.Data;
+using Practica1_PortalVideojuegos.Datos;
 
 namespace Practica1_PortalVideojuegos
 {
+    /// <summary>
+    /// Ventana de inicio de sesión (Práctica 3): valida el usuario contra la tabla
+    /// Usuarios de MySQL y, si es correcto, abre la Home del catálogo.
+    /// </summary>
     public partial class F_Login : Window
     {
         // Contador de intentos fallidos (se mantiene de la práctica anterior)
         private int intentosFallidos = 0;
 
+        /// <summary>Crea la ventana de inicio de sesión.</summary>
         public F_Login()
         {
             InitializeComponent();

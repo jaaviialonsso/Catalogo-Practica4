@@ -6,23 +6,27 @@
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
     <UseWPF>true</UseWPF>
-    <BaseOutputPath>C:\TempWPF</BaseOutputPath>
+    <AssemblyTitle>Portal Gamer - Catálogo de videojuegos</AssemblyTitle>
+    <Authors>Javier Alonso Yañez</Authors>
+    <!-- Comentarios XML: avisa si falta el /// <summary> de un miembro público -->
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
   </PropertyGroup>
 
   <ItemGroup>
-    <None Remove="Imagenes\clashRoyale.jpg" />
-    <None Remove="Imagenes\fc27.jpg" />
-    <None Remove="Imagenes\rainbow.jpg" />
-  </ItemGroup>
-
-  <ItemGroup>
-    <Resource Include="Imagenes\clashRoyale.jpg" />
-    <Resource Include="Imagenes\fc27.jpg" />
-    <Resource Include="Imagenes\rainbow.jpg" />
-  </ItemGroup>
-
-  <ItemGroup>
     <PackageReference Include="MySql.Data" Version="26.10.0" />
+    <PackageReference Include="System.Speech" Version="8.0.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Catalogo.Componentes\Catalogo.Componentes.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- Carátulas: se copian junto al .exe (la BD guarda solo el nombre del archivo) -->
+    <None Update="Caratulas\**\*" CopyToOutputDirectory="PreserveNewest" />
+    <!-- Configuración de la conexión a MySQL -->
+    <None Update="appsettings.json" CopyToOutputDirectory="PreserveNewest" />
+    <None Update="appsettings.local.json" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
 
 </Project>
