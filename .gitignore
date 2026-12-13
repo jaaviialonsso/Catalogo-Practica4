@@ -364,3 +364,4 @@ FodyWeavers.xsd
 # Práctica 4: credenciales locales (nunca se suben)
 tools/mysql.local.cnf
 **/appsettings.local.json
+tools/EjecutorPruebas/entrada_wav/
