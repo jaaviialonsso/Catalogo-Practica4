@@ -149,14 +149,6 @@ def preparar_estilos(doc):
     toc.paragraph_format.space_after = Pt(4)
     toc.paragraph_format.tab_stops.add_tab_stop(Cm(15), WD_TAB_ALIGNMENT.RIGHT, WD_TAB_LEADER.DOTS)
 
-    pie = doc.styles.add_style("Pie de figura", WD_STYLE_TYPE.PARAGRAPH)
-    pie.base_style = normal
-    pie.font.italic = True
-    pie.font.size = Pt(9)
-    pie.font.color.rgb = GRIS_TEXTO
-    pie.paragraph_format.alignment = WD_ALIGN_PARAGRAPH.CENTER
-    pie.paragraph_format.space_after = Pt(12)
-
 
 def pie_de_pagina(doc):
     """Se mantiene el número de página de la plantilla y se añade debajo el nombre del documento."""
@@ -195,7 +187,8 @@ def recorte(archivo, caja, nombre):
     return nombre
 
 
-def figura(doc, archivo, texto_pie):
+def figura(doc, archivo):
+    """Inserta una captura centrada, sin pie de foto."""
     global contador_figuras
     ruta = CAPTURAS / archivo
     if not ruta.exists():
@@ -205,12 +198,10 @@ def figura(doc, archivo, texto_pie):
     escala = min(ANCHO_MAX / ancho, ALTO_MAX / alto)
     p = doc.add_paragraph()
     p.alignment = WD_ALIGN_PARAGRAPH.CENTER
-    p.paragraph_format.keep_with_next = True
     p.paragraph_format.space_before = Pt(6)
-    p.paragraph_format.space_after = Pt(2)
+    p.paragraph_format.space_after = Pt(12)
     p.add_run().add_picture(str(ruta), width=int(ancho * escala), height=int(alto * escala))
     contador_figuras += 1
-    doc.add_paragraph(f"Figura {contador_figuras}. {texto_pie}", style="Pie de figura")
 
 
 def tabla_caso(doc, filas):
@@ -406,7 +397,7 @@ def generar():
             ("Estado", caso["estado"]),
         ])
         for captura in caso["capturas"]:
-            figura(doc, captura["archivo"], f'{caso["id"]}. {captura["pie"]}')
+            figura(doc, captura["archivo"])
 
     # Anexos
     titulo(doc, "Anexo A. TarjetaJuego en el Cuadro de herramientas")
@@ -414,10 +405,9 @@ def generar():
             "La TarjetaJuego está en la biblioteca de controles Catalogo.Componentes. Al abrir la solución en Visual "
             "Studio y el diseñador XAML de la Home, el Cuadro de herramientas muestra la pestaña «Controles de "
             "Catalogo.Componentes» con el componente y su icono propio. La captura es de Visual Studio Community 2026 "
-            "con el Cuadro de herramientas filtrado por «TarjetaJuego».")
-    figura(doc, "Componente_toolbox.png", "La TarjetaJuego en el Cuadro de herramientas de Visual Studio")
-    figura(doc, recorte("Componente_toolbox.png", (0, 0, 1120, 330), "Componente_toolbox_detalle.png"),
-           "Detalle ampliado de la figura anterior: pestaña «Controles de Catalogo.Componentes» con la TarjetaJuego y su icono")
+            "con el Cuadro de herramientas filtrado por «TarjetaJuego»; debajo, un detalle ampliado de la misma captura.")
+    figura(doc, "Componente_toolbox.png")
+    figura(doc, recorte("Componente_toolbox.png", (0, 0, 1120, 330), "Componente_toolbox_detalle.png"))
 
     unitarias = resumen_trx(EVIDENCIAS / "pruebas_unitarias.trx")
     if unitarias:
