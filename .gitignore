@@ -365,3 +365,4 @@ FodyWeavers.xsd
 tools/mysql.local.cnf
 **/appsettings.local.json
 tools/EjecutorPruebas/entrada_wav/
+tools/EjecutorPruebas/video_trabajo/

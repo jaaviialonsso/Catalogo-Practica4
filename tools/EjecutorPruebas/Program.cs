@@ -65,6 +65,19 @@ internal static class Program
             return 0;
         }
 
+        if (args.Contains("--toolbox"))
+        {
+            CapturaToolbox.Ejecutar(raiz, Path.Combine(carpetaCapturas, "Componente_toolbox.png"),
+                                    Path.Combine(raiz, "tools", "EjecutorPruebas", "video_trabajo", "toolbox"));
+            return 0;
+        }
+
+        if (args.Contains("--video"))
+        {
+            GrabarVideo(exe: Path.Combine(raiz, "Practica1_PortalVideojuegos", "bin", "Release", "net8.0-windows7.0", "Practica1_PortalVideojuegos.exe"));
+            return 0;
+        }
+
         if (!args.Contains("--sin-compilar"))
         {
             Ejecutar("dotnet", $"build \"{Path.Combine(raiz, "Practica1_PortalVideojuegos.slnx")}\" -c Release --nologo -v q", raiz);
@@ -623,6 +636,39 @@ internal static class Program
             $"La aplicación sigue respondiendo: a continuación «siguiente juego» selecciona «{nuevaSeleccion}».");
     }
 
+    /// <summary>
+    /// Vídeo de la interfaz natural (--video): BD desde cero, aplicación con --audio-wav y
+    /// guion de órdenes habladas que suenan por los altavoces y se reconocen de verdad.
+    /// </summary>
+    private static void GrabarVideo(string exe)
+    {
+        string ffmpeg = Environment.GetEnvironmentVariable("FFMPEG_EXE")
+                        ?? Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "Microsoft", "WinGet", "Links", "ffmpeg.exe");
+        PrepararCarpetaWav();
+        Directory.CreateDirectory(carpetaAudio);
+        Paso("Generando las órdenes del vídeo en WAV");
+        foreach (string frase in Video.Guion.Select(g => g.Frase).Distinct())
+        {
+            Audio.GenerarWav(frase, RutaWav(Video.ClaveWav(frase)));
+        }
+
+        bd.EjecutarScript(Path.Combine(raiz, "database.sql"), raiz);
+        using (app = new Aplicacion(exe))
+        using (VolumenAltavoces.Activar(70))
+        {
+            app.Arrancar("--audio-wav", carpetaEntradaWav);
+            Window home = app.EntrarEnHome(Usuario, ClaveCorrecta);
+            Aplicacion.Esperar(() => Aplicacion.Texto(home, "txtMicrofono").Contains("Escuchando"), 10000);
+            vozAcustica = false;
+            Thread.Sleep(1500);
+            string destino = Path.Combine(raiz, "evidencias", "Video_interfaz_natural.mp4");
+            Paso("Grabando el vídeo…");
+            new Video(ffmpeg, Path.Combine(raiz, "tools", "EjecutorPruebas", "video_trabajo"), carpetaEntradaWav)
+                .Grabar(home, RutaWav, EsperarSilencio, destino);
+            Paso("Vídeo guardado en " + destino);
+        }
+    }
+
     /// <summary>Reproduce la orden por los altavoces (modo acústico) o la deja en la carpeta de audio WAV.</summary>
     private static void Decir(ResultadoCaso c, string clave)
     {
@@ -699,6 +745,11 @@ internal static class Program
         }
         Directory.CreateDirectory(carpetaCapturas);
         Directory.CreateDirectory(carpetaAudio);
+        PrepararCarpetaWav();
+    }
+
+    private static void PrepararCarpetaWav()
+    {
         if (Directory.Exists(carpetaEntradaWav)) Directory.Delete(carpetaEntradaWav, true);
         Directory.CreateDirectory(carpetaEntradaWav);
     }
