@@ -25,7 +25,16 @@ internal static class DiagnosticoVoz
         motor.SpeechHypothesized += (_, e) => Console.WriteLine($"  hipótesis: {e.Result.Text} ({e.Result.Confidence:F2})");
         motor.SpeechRecognized += (_, e) => Console.WriteLine($"  RECONOCIDO: {e.Result.Text} ({e.Result.Confidence:F2})");
         motor.SpeechRecognitionRejected += (_, e) => Console.WriteLine($"  rechazado: '{e.Result.Text}' ({e.Result.Confidence:F2})");
+        int nivelFrase = 0;
+        motor.SpeechDetected += (_, _) => nivelFrase = 0;
+        motor.AudioLevelUpdated += (_, e) => nivelFrase = Math.Max(nivelFrase, e.AudioLevel);
+        motor.SpeechRecognitionRejected += (_, e) => Console.WriteLine($"    (nivel máximo de la frase rechazada: {nivelFrase}, duración {e.Result.Audio?.Duration.TotalMilliseconds:F0} ms)");
+        motor.SpeechRecognized += (_, e) => Console.WriteLine($"    (nivel máximo de la frase reconocida: {nivelFrase}, duración {e.Result.Audio?.Duration.TotalMilliseconds:F0} ms)");
         motor.RecognizeAsync(RecognizeMode.Multiple);
+        nivelMaximo = 0;
+        Console.WriteLine("Ruido ambiente durante 20 s (sin reproducir nada)…");
+        Thread.Sleep(20000);
+        Console.WriteLine($"  nivel de audio máximo del ambiente: {nivelMaximo}");
         for (int i = 1; i <= 3; i++)
         {
             nivelMaximo = 0;

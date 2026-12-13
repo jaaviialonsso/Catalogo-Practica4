@@ -39,6 +39,9 @@ namespace Practica1_PortalVideojuegos.InterfazNatural
         private static readonly TimeSpan DuracionMinimaRechazo = TimeSpan.FromMilliseconds(350);
         // Evita repetir «Interacción no reconocida» varias veces seguidas por el mismo ruido
         private static readonly TimeSpan PausaEntreRechazos = TimeSpan.FromSeconds(1.5);
+        // Puerta de ruido del micrófono (nivel 0-100 de AudioLevelUpdated): medido con el micrófono del portátil
+        // en una habitación en silencio, el ruido de fondo no pasa de 2; la voz supera ese nivel
+        private const int NivelMaximoRuidoFondo = 2;
 
         private static readonly Dictionary<string, ComandoVoz> frases = new(StringComparer.OrdinalIgnoreCase)
         {
@@ -69,6 +72,7 @@ namespace Practica1_PortalVideojuegos.InterfazNatural
         private bool reconociendo;
         private bool hablando;
         private DateTime ultimoRechazo = DateTime.MinValue;
+        private int nivelFrase;
 
         /// <summary>
         /// Crea el controlador. No empieza a escuchar hasta llamar a <see cref="Iniciar"/>.
@@ -277,6 +281,8 @@ namespace Practica1_PortalVideojuegos.InterfazNatural
             nuevoMotor.LoadGrammar(CrearGramaticaOrdenes(info.Culture));
             nuevoMotor.SpeechRecognized += AlReconocer;
             nuevoMotor.SpeechRecognitionRejected += AlRechazar;
+            nuevoMotor.SpeechDetected += (_, _) => nivelFrase = 0;
+            nuevoMotor.AudioLevelUpdated += (_, e) => nivelFrase = Math.Max(nivelFrase, e.AudioLevel);
             nuevoMotor.RecognizeCompleted += AlTerminarReconocimiento;
             nuevoMotor.RecognizerUpdateReached += AlLlegarActualizacion;
             motor = nuevoMotor;
@@ -304,7 +310,7 @@ namespace Practica1_PortalVideojuegos.InterfazNatural
             catch (InvalidOperationException ex)
             {
                 throw new InvalidOperationException(
-                    "No se ha encontrado ningún micrófono. Conecta uno y pulsa «🎤» para activar la voz. " +
+                    "No se ha encontrado ningún micrófono. Conecta uno y pulsa el botón del micrófono de la barra de estado. " +
                     "El catálogo funciona igual con ratón y teclado.", ex);
             }
         }
@@ -413,6 +419,11 @@ namespace Practica1_PortalVideojuegos.InterfazNatural
         {
             // Ruidos muy cortos (un golpe, un clic) no se tratan como interacciones
             if (e.Result.Audio != null && e.Result.Audio.Duration < DuracionMinimaRechazo)
+            {
+                return;
+            }
+            // Con micrófono, el ruido de fondo (sin palabras o casi sin volumen) tampoco
+            if (UsaMicrofono && (string.IsNullOrWhiteSpace(e.Result.Text) || nivelFrase <= NivelMaximoRuidoFondo))
             {
                 return;
             }

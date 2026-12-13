@@ -293,10 +293,10 @@ internal static class Program
         int contadorAntes = Aplicacion.Contador(home);
         decimal totalAntes = Aplicacion.Importe(Aplicacion.TotalTexto(home));
         Aplicacion.Clic(Aplicacion.Elemento(Aplicacion.Tarjeta(home, juego.Id), "txtTitulo"));
-        Capturar(c, home, "TC06_antes.png", $"Antes: carrito ({contadorAntes}) y total {Aplicacion.TotalTexto(home)}");
+        Capturar(c, home, "TC06_antes.png", $"Antes: carrito ({contadorAntes}) y total {FormatoEur(totalAntes)}; «{juego.Titulo}» seleccionado");
+        c.Pasos.Add($"Carrito vacío: contador {contadorAntes}, total {FormatoEur(totalAntes)}");
 
         Aplicacion.Clic(Aplicacion.Elemento(Aplicacion.Tarjeta(home, juego.Id), "btnAgregar"));
-        c.Pasos.Add($"Carrito vacío: contador {contadorAntes}, {Aplicacion.TotalTexto(home).Replace("Total: ", "total ")}");
         c.Pasos.Add($"Se pulsa «Añadir al carrito» en la tarjeta de «{juego.Titulo}» ({juego.PrecioTexto})");
         Aplicacion.Esperar(() => Aplicacion.Contador(home) == contadorAntes + 1, 5000);
         int contadorDespues = Aplicacion.Contador(home);
@@ -346,7 +346,7 @@ internal static class Program
         Window home = app.Home;
         Aplicacion.Frente(home);
         Aplicacion.Clic(Aplicacion.Elemento(home, "btnCarrito"));
-        c.Pasos.Add("Con 3 juegos en el carrito se pulsa el botón «🛒 Carrito (3)» de la Home");
+        c.Pasos.Add("Con 3 juegos en el carrito se pulsa el botón «Carrito (3)» de la Home");
         Window carrito = app.EsperarVentana(Aplicacion.TituloCarrito);
         Thread.Sleep(600);
         List<string[]> filas = Aplicacion.FilasCarrito(carrito);
@@ -475,8 +475,8 @@ internal static class Program
         informe.ModoVoz = vozAcustica
             ? "Acústico real: la aplicación escucha por el micrófono mientras las órdenes suenan por los altavoces. Prueba previa: " + resumenAcustico + "."
             : "Audio WAV real: la aplicación reconoce los archivos con SetInputToWaveFile (--audio-wav). Se intentó antes la prueba " +
-              "acústica (micrófono + altavoces del portátil): " + resumenAcustico + ". El micrófono del portátil cancela el eco de sus " +
-              "propios altavoces, así que la prueba acústica no es fiable en este equipo.";
+              "acústica (micrófono + altavoces del portátil): " + resumenAcustico + ". Con el micrófono integrado del portátil la voz que sale de sus " +
+              "propios altavoces llega muy débil y la confianza queda por debajo del umbral de 0,60, así que la prueba acústica no es fiable en este equipo.";
 
         TC01_Reconocimiento(home);
         TC02_AccionPorVoz(home);
