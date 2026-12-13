@@ -1,5 +1,5 @@
 <Solution>
+  <Project Path="Practica1_PortalVideojuegos/Practica1_PortalVideojuegos.csproj" />
   <Project Path="Catalogo.Componentes/Catalogo.Componentes.csproj" />
   <Project Path="Catalogo.Tests/Catalogo.Tests.csproj" />
-  <Project Path="Practica1_PortalVideojuegos/Practica1_PortalVideojuegos.csproj" />
 </Solution>

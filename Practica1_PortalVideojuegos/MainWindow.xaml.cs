@@ -473,7 +473,9 @@ namespace Practica1_PortalVideojuegos
 
                     case ComandoVoz.Ayuda:
                         panelAyuda.Visibility = Visibility.Visible;
-                        Informar("Puedes decir: " + string.Join(", ", ControladorVoz.OrdenesDisponibles.Select(o => o.Replace("<título>", "y el título"))) + ".",
+                        // Se lee un resumen; la lista completa queda en pantalla
+                        Informar("Puedes decir, por ejemplo: siguiente juego, añadir al carrito, ver carrito o buscar y el título. " +
+                                 "Tienes todas las órdenes en pantalla.",
                                  EstadoMensaje.Normal, "Órdenes de voz: " + string.Join(" · ", ControladorVoz.OrdenesDisponibles));
                         break;
                 }
